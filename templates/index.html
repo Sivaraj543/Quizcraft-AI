@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}QuizCraft AI | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">YOUR PERSONAL QUIZ</span>
+    <h1>Make learning<br>feel like a game.</h1>
+    <p>Pick a subject, choose a topic, and get a quick quiz made just for you.</p>
+    <a class="button button-primary" href="{{ url_for('setup') }}">Create a quiz <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-sparkle sparkle-one">✦</div>
+    <div class="art-card">
+      <div class="art-card-top"><span>QUICK QUIZ</span><span class="art-dots">•••</span></div>
+      <div class="art-question">What will you<br>learn today?</div>
+      <div class="art-option"><span class="art-check">✓</span> Something interesting</div>
+      <div class="art-option muted-option"><span class="art-circle"></span> A new challenge</div>
+    </div>
+    <div class="art-sparkle sparkle-two">✦</div>
+  </div>
+</section>
+
+<section class="feature-row" aria-label="How it works">
+  <article class="feature">
+    <span class="feature-number">01</span>
+    <h2>Choose your topic</h2>
+    <p>Study what you care about, from science to history.</p>
+  </article>
+  <article class="feature">
+    <span class="feature-number">02</span>
+    <h2>Answer at your pace</h2>
+    <p>Take a moment with each question and trust your thinking.</p>
+  </article>
+  <article class="feature">
+    <span class="feature-number">03</span>
+    <h2>See how you did</h2>
+    <p>Get your score as soon as you finish the quiz.</p>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | QuizCraft AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="welcome-section">
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+            <h2>QuizCraft AI</h2>
+        </div>
+
+        <div class="welcome-content">
+            <h1>Start your learning journey.</h1>
+            <p>Create an account and experience AI-powered question generation.</p>
+            <div class="welcome-tag">Learn. Practice. Improve.</div>
+        </div>
+
+        <div class="welcome-footer">
+            © 2026 QuizCraft AI. All rights reserved.
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="login-box">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">Q</div>
+                <h2>QuizCraft AI</h2>
+            </div>
+
+            <h1>Create account</h1>
+            <p class="subtitle">Enter your details to get started.</p>
+
+            {% if error %}
+                <div class="message error">{{ error }}</div>
+            {% endif %}
+
+            <form action="{{ url_for('register') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name"
+                           autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Create account
+                </button>
+
+            </form>
+
+            <p class="signup-text">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

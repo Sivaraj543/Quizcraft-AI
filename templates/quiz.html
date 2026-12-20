@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Question {{ question_number }} | QuizCraft AI{% endblock %}
+
+{% block content %}
+<section class="quiz-layout">
+  <div class="quiz-heading">
+    <span class="eyebrow">TAKE YOUR TIME</span>
+    <p class="question-count">QUESTION <strong>{{ question_number }}</strong></p>
+  </div>
+
+  <form class="panel quiz-panel" method="post" action="{{ url_for('quiz') }}">
+    <h1>{{ question.question }}</h1>
+    <p class="answer-hint">Choose one answer</p>
+
+    <div class="option-list">
+      {% for option in question.options %}
+      <label class="answer-option">
+        <input type="radio" name="option" value="{{ 'ABCD'[loop.index0] }}" required>
+        <span class="option-letter">{{ 'ABCD'[loop.index0] }}</span>
+        <span class="option-text">{{ option }}</span>
+      </label>
+      {% endfor %}
+    </div>
+
+    <button class="button button-primary button-full" type="submit">Submit answer <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+{% endblock %}

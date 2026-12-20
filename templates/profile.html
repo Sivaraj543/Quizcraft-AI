@@ -1,0 +1,260 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | QuizCraft AI{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <!-- Profile heading -->
+    <div class="profile-heading">
+        <div>
+            <span class="eyebrow">YOUR LEARNING SPACE</span>
+            <h1>My Profile</h1>
+
+            <p>
+                {{ user.name }}
+                <span class="profile-email">{{ user.email }}</span>
+            </p>
+        </div>
+
+        <a class="button button-primary" href="{{ url_for('setup') }}">
+            Start a New Quiz →
+        </a>
+    </div>
+
+
+    <!-- Dashboard statistics -->
+    <section class="dashboard-grid" aria-label="Quiz performance summary">
+
+        <article class="stat-card">
+            <span class="stat-label">QUIZZES TAKEN</span>
+            <strong>{{ dashboard.test_count|default(0) }}</strong>
+            <span class="stat-caption">Completed tests</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">AVERAGE SCORE</span>
+            <strong>{{ dashboard.average|default(0)|round|int }}<small>%</small></strong>
+            <span class="stat-caption">Across all quizzes</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">PERSONAL BEST</span>
+            <strong>{{ dashboard.best|default(0)|round|int }}<small>%</small></strong>
+            <span class="stat-caption">Highest quiz score</span>
+        </article>
+
+    </section>
+
+
+    {% if tests %}
+
+    <!-- Recent scores -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="step-tag">YOUR PROGRESS</span>
+                <h2>Recent Scores</h2>
+            </div>
+
+            <span class="muted-caption">Newest first</span>
+        </div>
+
+        <div class="progress-chart" role="list" aria-label="Recent quiz scores">
+
+            {% for test in tests[:8] %}
+
+            <article class="progress-item"
+                     role="listitem"
+                     title="{{ test.topic }}: {{ test.percentage|round|int }}%">
+                <span>{{ test.topic }}</span>
+
+                <progress class="progress-track"
+                          max="100"
+                          value="{{ test.percentage|default(0)|float }}"
+                          aria-label="{{ test.topic }} score">
+                    {{ test.percentage|default(0)|round|int }}%
+                </progress>
+
+                <strong>{{ test.percentage|default(0)|round|int }}%</strong>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Test history -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="step-tag">YOUR TESTS</span>
+                <h2>Test History</h2>
+            </div>
+
+            <span class="muted-caption">{{ tests|length }} total</span>
+        </div>
+
+
+        <div class="history-list">
+
+            {% for test in tests %}
+
+            <details class="history-item">
+
+                <summary>
+
+                    <span class="history-topic">
+
+                        <strong>{{ test.topic }}</strong>
+
+                        <small>
+                            {{ test.subject or 'Quiz' }}
+                            {% if test.difficulty %}
+                                · {{ test.difficulty|title }}
+                            {% endif %}
+                            · {{ test.created_at }}
+                        </small>
+
+                    </span>
+
+                    <span class="history-score">
+                        {{ test.score }}/{{ test.total_questions }}
+
+                        <small>
+                            ({{ test.percentage|round|int }}%)
+                        </small>
+                    </span>
+
+                    <span class="history-chevron" aria-hidden="true">
+                        ⌄
+                    </span>
+
+                </summary>
+
+
+                <!-- Answer review -->
+                <div class="test-review">
+
+                    {% for answer in test.answers %}
+
+                    <article class="review-question">
+
+                        <h3>
+                            {{ loop.index }}. {{ answer.question }}
+                        </h3>
+
+                        <ul>
+
+                            {% for option in answer.options %}
+
+                                {% set option_letter = 'ABCD'[loop.index0] %}
+
+                                <li class="
+                                    {% if option_letter == answer.correct_answer %}
+                                        correct-option
+                                    {% elif option_letter == answer.selected_answer %}
+                                        wrong-option
+                                    {% endif %}
+                                ">
+
+                                    <span>{{ option_letter }})</span>
+                                    {{ option }}
+
+                                    {% if option_letter == answer.correct_answer %}
+
+                                        <strong>Correct Answer</strong>
+
+                                    {% elif option_letter == answer.selected_answer %}
+
+                                        <strong>Your Answer</strong>
+
+                                    {% endif %}
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </article>
+
+                    {% else %}
+
+                        <p class="muted-caption">
+                            No answer review was saved for this test.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </details>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {% else %}
+
+    <!-- Empty history -->
+    <section class="empty-history panel">
+
+        <span class="empty-icon" aria-hidden="true">✦</span>
+
+        <h2>Your Progress Starts Here</h2>
+
+        <p>
+            After you finish a quiz, your score and answer review
+            will appear here.
+        </p>
+
+        <a class="button button-primary" href="{{ url_for('setup') }}">
+            Take Your First Quiz →
+        </a>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- Account section -->
+    <section class="danger-zone">
+
+        <div>
+
+            <span class="step-tag">ACCOUNT</span>
+
+            <h2>Delete Your Account</h2>
+
+            <p>
+                This permanently deletes your account and all saved test history.
+            </p>
+
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('delete_account') }}"
+              onsubmit="return confirm('Are you sure you want to permanently delete your account and all test history?');">
+
+            <button class="button button-danger" type="submit">
+                Delete Account
+            </button>
+
+        </form>
+
+    </section>
+
+</section>
+
+{% endblock %}

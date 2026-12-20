@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Your results | QuizCraft AI{% endblock %}
+
+{% block content %}
+<section class="result-wrap">
+  <div class="result-icon" aria-hidden="true">✓</div>
+  <span class="eyebrow">QUIZ COMPLETE</span>
+  <h1>Nice work!</h1>
+  <p class="result-copy">Here's how you did on your quiz.</p>
+
+  <div class="score-card">
+    <span class="score-label">YOUR SCORE</span>
+    <p class="score"><strong>{{ score }}</strong><span> / {{ total }}</span></p>
+    <p class="score-caption">correct answers</p>
+  </div>
+
+  <a class="button button-primary" href="{{ url_for('setup') }}">Try another quiz <span aria-hidden="true">→</span></a>
+  <a class="text-link result-home" href="{{ url_for('index') }}">Back to home</a>
+</section>
+{% endblock %}

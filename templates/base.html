@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>{% block title %}QuizCraft AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">Q</span> QuizCraft AI</a>
+    <div class="header-actions">
+      <span class="header-note">Learn something new today</span>
+      {% if session.get('user_id') %}
+      <a class="profile-link" href="{{ url_for('profile') }}" aria-label="Profile and test history">
+        <span class="profile-avatar">{{ session.get('user_name', 'U')[0]|upper }}</span>
+        <span>Profile</span>
+      </a>
+      <a class="header-logout" href="{{ url_for('logout') }}">Log out</a>
+      {% endif %}
+    </div>
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">A little practice goes a long way.</footer>
+</body>
+</html>
